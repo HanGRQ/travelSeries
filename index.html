@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>广顺深港五日行程单</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F3D3E;
+    --ink-2:#123F3B;
+    --jade-light:#2F6F63;
+    --cream:#F6F1E4;
+    --cream-dim:#EDE5D0;
+    --seal:#B5382B;
+    --seal-dark:#8C2A20;
+    --gold:#B8933E;
+    --gold-soft:#D8C48C;
+    --text-dark:#1C2B27;
+    --text-mute:#5B6E67;
+    --line:#c9bd9c;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(184,147,62,0.10), transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(184,147,62,0.08), transparent 45%),
+      var(--ink);
+    color:var(--text-dark);
+    font-family:"Noto Sans SC","Noto Sans CJK SC", sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:56px 20px 100px;}
+
+  /* ---------- Header ---------- */
+  header{
+    text-align:center;
+    color:var(--cream);
+    padding:20px 10px 46px;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:"JetBrains Mono","DejaVu Sans Mono", monospace;
+    letter-spacing:.35em;
+    font-size:11px;
+    color:var(--gold-soft);
+    text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  h1{
+    font-family:"Noto Serif SC","Noto Serif CJK SC", serif;
+    font-weight:900;
+    font-size:clamp(38px,7vw,64px);
+    margin:0 0 10px;
+    letter-spacing:.04em;
+    line-height:1.15;
+  }
+  h1 span{color:var(--seal-dark);-webkit-text-stroke:0;}
+  .sub{
+    font-family:"Noto Serif SC","Noto Serif CJK SC", serif;
+    font-size:15px;
+    color:var(--gold-soft);
+    letter-spacing:.12em;
+  }
+  .meta-row{
+    margin-top:26px;
+    display:flex;
+    justify-content:center;
+    gap:28px;
+    flex-wrap:wrap;
+    font-family:"JetBrains Mono","DejaVu Sans Mono", monospace;
+    font-size:11.5px;
+    color:rgba(246,241,228,0.65);
+    letter-spacing:.05em;
+  }
+  .meta-row b{color:var(--gold-soft);font-weight:500;}
+
+  /* ---------- Route map ---------- */
+  .route{
+    margin:44px auto 10px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:relative;
+    padding:0 6px;
+  }
+  .route::before{
+    content:"";
+    position:absolute;
+    top:9px;left:16px;right:16px;
+    height:0;
+    border-top:2px dashed rgba(216,196,140,0.45);
+    z-index:0;
+  }
+  .stop{
+    position:relative;
+    z-index:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    flex:1;
+  }
+  .stop .dot{
+    width:20px;height:20px;
+    border-radius:50%;
+    background:var(--ink);
+    border:2px solid var(--gold-soft);
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;
+  }
+  .stop.major .dot{background:var(--seal);border-color:var(--gold);}
+  .stop .name{
+    margin-top:10px;
+    font-family:"Noto Serif SC","Noto Serif CJK SC", serif;
+    color:var(--cream);
+    font-size:13px;
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .stop .mode{
+    margin-top:2px;
+    font-size:9px;
+    font-family:"JetBrains Mono","DejaVu Sans Mono", monospace;
+    color:rgba(246,241,228,0.5);
+    white-space:nowrap;
+  }
+
+  /* ---------- Day ticket cards ---------- */
+  .day{
+    margin-top:64px;
+    display:grid;
+    grid-template-columns:1fr 128px;
+    background:var(--cream);
+    border-radius:14px;
+    box-shadow:0 30px 60px -25px rgba(0,0,0,0.55);
+    overflow:visible;
+    position:relative;
+  }
+  .day-notch-l, .day-notch-r{
+    position:absolute;
+    width:26px;height:26px;
+    border-radius:50%;
+    background:var(--ink);
+    top:50%;
+    transform:translateY(-50%);
+    z-index:2;
+  }
+  .day-notch-l{left:calc(100% - 128px - 13px);}
+  .day-notch-r{right:-13px;display:none;}
+
+  .day-main{padding:34px 30px 30px 34px;position:relative;}
+  .day-stub{
+    padding:26px 14px;
+    background:var(--jade-light);
+    color:var(--cream);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    border-left:2px dashed rgba(246,241,228,0.4);
+    border-top-right-radius:14px;
+    border-bottom-right-radius:14px;
+    gap:6px;
+  }
+  .day-stub .dnum{
+    font-family:"Noto Serif SC","Noto Serif CJK SC", serif;
+    font-weight:900;
+    font-size:40px;
+    line-height:1;
+  }
+  .day-stub .dlabel{
+    font-family:"JetBrains Mono","DejaVu Sans Mono", monospace;
+    font-size:10px;
+    letter-spacing:.15em;
+    color:var(--gold-soft);
+    text-transform:uppercase;
+  }
+  .day-stub .droute{
+    margin-top:10px;
+    font-size:12px;
+    font-weight:600;
+    line-height:1.5;
+  }
+
+  .day-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:14px;
+    margin-bottom:6px;
+  }
+  .day-title{
+    font-family:"Noto Serif SC","Noto Serif CJK SC", serif;
+    font-weight:700;
+    font-size:24px;
+    color:var(--ink);
+  }
+  .day-tag{
+    font-family:"JetBrains Mono","DejaVu Sans Mono", monospace;
+    font-size:10.5px;
+    color:var(--seal);
+    border:1px solid var(--seal);
+    padding:3px 9px;
+    border-radius:999px;
+    white-space:nowrap;
+    letter-spacing:.04em;
+  }
+
+  .segment{
+    margin-top:22px;
+    padding-top:18px;
+    border-top:1px solid var(--line);
+  }
+  .segment:first-of-type{border-top:none;margin-top:20px;padding-top:0;}
+  .seg-label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-family:"Noto Serif SC","Noto Serif CJK SC", serif;
+    font-weight:600;
+    font-size:14.5px;
+    color:var(--seal-dark);
+    margin-bottom:10px;
+  }
+  .seg-label .ico{
+    width:22px;height:22px;
+    border-radius:50%;
+    background:var(--seal);
+    color:var(--cream);
+    font-size:11px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .seg-body{font-size:13.8px;line-height:1.85;color:var(--text-dark);}
+  .seg-body ul{margin:0;padding-left:18px;}
+  .seg-body li{margin-bottom:5px;}
+  .seg-body .flight-list{
+    margin-top:8px;
+    font-family:"JetBrains Mono","DejaVu Sans Mono", monospace;
+    font-size:11.5px;
+    color:var(--text-mute);
+    background:var(--cream-dim);
+    border-radius:8px;
+    padding:9px 12px;
+    line-height:1.9;
+  }
+  .flow{
+    font-size:13.8px;
+    line-height:2;
+    color:var(--text-dark);
+  }
+  .flow .arrow{color:var(--gold);margin:0 4px;font-weight:700;}
+  .stamp{
+    display:inline-block;
+    font-family:"JetBrains Mono","DejaVu Sans Mono", monospace;
+    font-size:9.5px;
+    color:var(--seal);
+    border:1.5px solid var(--seal);
+    border-radius:5px;
+    padding:1px 6px;
+    margin-left:6px;
+    transform:rotate(-3deg);
+    letter-spacing:.03em;
+    vertical-align:middle;
+  }
+  .note{
+    margin-top:6px;
+    font-size:12px;
+    color:var(--text-mute);
+    font-style:italic;
+  }
+  .stay{
+    margin-top:22px;
+    padding-top:16px;
+    border-top:1px dashed var(--line);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:12.5px;
+    color:var(--text-mute);
+    font-family:"JetBrains Mono","DejaVu Sans Mono", monospace;
+  }
+  .stay b{color:var(--ink);font-family:"Noto Sans SC",sans-serif;font-weight:600;}
+
+  @media (max-width:640px){
+    .day{grid-template-columns:1fr;}
+    .day-stub{
+      flex-direction:row;
+      justify-content:space-between;
+      border-left:none;
+      border-top:2px dashed rgba(246,241,228,0.4);
+      border-radius:0 0 14px 14px;
+      padding:14px 20px;
+    }
+    .day-stub .dnum{font-size:26px;}
+    .day-stub .droute{margin-top:0;}
+    .day-notch-l{display:none;}
+    .route{flex-wrap:wrap;gap:16px;}
+    .route::before{display:none;}
+  }
+
+  /* ---------- Tips table ---------- */
+  .tips{
+    margin-top:70px;
+    background:var(--cream);
+    border-radius:14px;
+    padding:36px 34px 30px;
+    box-shadow:0 30px 60px -25px rgba(0,0,0,0.5);
+  }
+  .tips h2{
+    font-family:"Noto Serif SC","Noto Serif CJK SC", serif;
+    font-size:22px;
+    color:var(--ink);
+    margin:0 0 4px;
+  }
+  .tips .tips-sub{
+    font-family:"JetBrains Mono","DejaVu Sans Mono", monospace;
+    font-size:10.5px;
+    color:var(--text-mute);
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    margin-bottom:22px;
+  }
+  .tip-row{
+    display:grid;
+    grid-template-columns:150px 1fr;
+    gap:20px;
+    padding:14px 0;
+    border-top:1px solid var(--line);
+    font-size:13.5px;
+    line-height:1.8;
+  }
+  .tip-row:last-child{padding-bottom:0;}
+  .tip-key{
+    font-family:"Noto Serif SC","Noto Serif CJK SC", serif;
+    font-weight:700;
+    color:var(--seal-dark);
+  }
+  .tip-val{color:var(--text-dark);}
+  @media (max-width:600px){
+    .tip-row{grid-template-columns:1fr;gap:4px;}
+  }
+
+  footer{
+    text-align:center;
+    margin-top:60px;
+    color:rgba(246,241,228,0.55);
+    font-family:"JetBrains Mono","DejaVu Sans Mono", monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+  }
+  footer .line{
+    width:60px;height:1px;
+    background:rgba(216,196,140,0.5);
+    margin:0 auto 16px;
+  }
+
+  @media print{
+    .day{page-break-inside:avoid;break-inside:avoid;}
+    header{page-break-inside:avoid;break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">GUANGZHOU — SHUNDE — SHENZHEN — HONG KONG</div>
+    <h1>广顺深港<span>五日</span>行程单</h1>
+    <div class="sub">南京 · 广州 · 顺德 · 深圳 · 香港</div>
+    <div class="meta-row">
+      <div>马大师编写</div>
+    </div>
+
+    <div class="route">
+      <div class="stop major"><div class="dot">✈</div><div class="name">南京</div><div class="mode">NKG</div></div>
+      <div class="stop major"><div class="dot">✈</div><div class="name">广州</div><div class="mode">CAN · 白云</div></div>
+      <div class="stop"><div class="dot">🚄</div><div class="name">顺德</div><div class="mode">当日往返</div></div>
+      <div class="stop major"><div class="dot">🚄</div><div class="name">深圳</div><div class="mode">深圳北</div></div>
+      <div class="stop"><div class="dot">🚄</div><div class="name">香港</div><div class="mode">当日往返</div></div>
+      <div class="stop major"><div class="dot">✈</div><div class="name">南京</div><div class="mode">SZX→NKG</div></div>
+    </div>
+  </header>
+
+  <!-- DAY 1 -->
+  <div class="day">
+    <div class="day-notch-l"></div>
+    <div class="day-main">
+      <div class="day-head">
+        <div class="day-title">南京 起飞，落地广州老城</div>
+        <div class="day-tag">FLIGHT DAY</div>
+      </div>
+
+      <div class="segment">
+        <div class="seg-label"><span class="ico">✈</span>上午 · 南京 → 广州</div>
+        <div class="seg-body">
+          南京禄口机场（NKG）→ 广州白云机场（CAN），飞行约 2.5 小时。
+          <div class="flight-list">
+            CZ3872　08:30–10:40　南方航空<br>
+            HO1765　09:35–12:00　吉祥航空<br>
+            ZH9862　10:25–12:45　深圳航空
+          </div>
+        </div>
+      </div>
+
+      <div class="segment">
+        <div class="seg-label"><span class="ico">🏨</span>中午 · 入住 + 午餐</div>
+        <div class="seg-body">
+          地铁：广州南站乘 2 号线 → 海珠广场换乘 6 号线 → 北京路站，约 35 分钟。<br>
+          住宿定在北京路附近；午餐可在北京路周边或惠福东路美食街解决。
+        </div>
+      </div>
+
+      <div class="segment">
+        <div class="seg-label"><span class="ico">城</span>下午 · 老城漫游</div>
+        <div class="seg-body flow">
+          广御点<span class="stamp">早茶</span><span class="arrow">→</span>北京路步行街<span class="arrow">→</span>圣心大教堂<span class="arrow">→</span>陈家祠<span class="arrow">→</span>粤海关博物馆<span class="arrow">→</span>沙面
+        </div>
+      </div>
+
+      <div class="segment">
+        <div class="seg-label"><span class="ico">夜</span>晚上 · 珠江夜景</div>
+        <div class="seg-body flow">
+          珠江夜游<span class="arrow">→</span>大佛古寺
+        </div>
+      </div>
+
+      <div class="stay">🛏️ <b>今晚住宿</b>　北京路</div>
+    </div>
+    <div class="day-stub">
+      <div class="dnum">01</div>
+      <div class="dlabel">Day One</div>
+      <div class="droute">南京<br>✈<br>广州</div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day">
+    <div class="day-notch-l"></div>
+    <div class="day-main">
+      <div class="day-head">
+        <div class="day-title">顺德觅食一日游</div>
+        <div class="day-tag">DAY TRIP</div>
+      </div>
+
+      <div class="segment">
+        <div class="seg-label"><span class="ico">🚄</span>上午 · 广州 → 顺德</div>
+        <div class="seg-body">
+          广州南站 → 顺德站，高铁约 8–14 分钟，二等座 10 元。建议早班车出发。
+          <div class="flight-list">
+            C7605　06:15 发车<br>
+            C7735　08:21 发车
+          </div>
+        </div>
+      </div>
+
+      <div class="segment">
+        <div class="seg-label"><span class="ico">食</span>顺德美食清单</div>
+        <div class="seg-body">
+          <ul>
+            <li><b>双皮奶</b>：民信（原味偏甜，建议半糖，热比冻好吃）与仁信（口感稍稀）均可一试</li>
+            <li><b>炸牛奶 / 姜撞奶</b>：看个人口味</li>
+            <li><b>友口福桑拿鸡</b><span class="stamp">排队 1.5–2h</span>：一份 198 元两大盘，3 人量足够</li>
+            <li><b>聚福山庄</b>：早茶甜点晚上不供应，咖啡蛋挞需半打起点</li>
+            <li><b>图南冰室</b><span class="stamp">谨慎</span>：排队极长（300 多号），建议放弃</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="segment">
+        <div class="seg-label"><span class="ico">园</span>景区</div>
+        <div class="seg-body">
+          清晖园：园林一般，人多时走马观花，适合饭后消食散步约 1 小时。
+        </div>
+      </div>
+
+      <div class="segment">
+        <div class="seg-label"><span class="ico">🚄</span>晚上 · 返回广州</div>
+        <div class="seg-body">顺德站 → 广州南站，高铁返程。</div>
+      </div>
+
+      <div class="stay">🛏️ <b>今晚住宿</b>　北京路</div>
+    </div>
+    <div class="day-stub">
+      <div class="dnum">02</div>
+      <div class="dlabel">Day Two</div>
+      <div class="droute">广州<br>⇄<br>顺德</div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day">
+    <div class="day-notch-l"></div>
+    <div class="day-main">
+      <div class="day-head">
+        <div class="day-title">转战深圳，湾区漫步</div>
+        <div class="day-tag">CITY MOVE</div>
+      </div>
+
+      <div class="segment">
+        <div class="seg-label"><span class="ico">🚄</span>上午 · 广州 → 深圳</div>
+        <div class="seg-body">
+          广州南站 → 深圳北站，高铁约 38 分钟，票价 74.5 元。<br>
+          <span class="note">住宿建议：若第二天从深圳北站出发去香港，住北站附近；若选择口岸过关，罗湖、福田、南山靠近地铁口均可。</span>
+        </div>
+      </div>
+
+      <div class="segment">
+        <div class="seg-label"><span class="ico">湾</span>下午 · 南山休闲</div>
+        <div class="seg-body">
+          <ul>
+            <li><b>深圳湾公园</b>：日出、骑行，13km 滨海绿道，可远眺白鹭与对岸香港</li>
+            <li><b>深圳湾万象城</b>：逛街休闲</li>
+            <li><b>蛇口老街</b>：品尝地道美食</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="segment">
+        <div class="seg-label"><span class="ico">夜</span>晚上</div>
+        <div class="seg-body flow">
+          海上文化艺术中心<span class="arrow">→</span>海上世界
+        </div>
+      </div>
+
+      <div class="stay">🛏️ <b>今晚住宿</b>　深圳（北站附近 / 南山）</div>
+    </div>
+    <div class="day-stub">
+      <div class="dnum">03</div>
+      <div class="dlabel">Day Three</div>
+      <div class="droute">广州<br>🚄<br>深圳</div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day">
+    <div class="day-notch-l"></div>
+    <div class="day-main">
+      <div class="day-head">
+        <div class="day-title">跨境一日：香港</div>
+        <div class="day-tag">CROSS BORDER</div>
+      </div>
+
+      <div class="segment">
+        <div class="seg-label"><span class="ico">🛃</span>上午 · 深圳 → 香港</div>
+        <div class="seg-body">
+          <b>高铁西九龙站</b>：深圳北站 → 香港西九龙站，约 25 分钟，票价 75 元；实施「一地两检」，通关便捷。<br>
+          <b>或选择口岸过关</b>：皇岗口岸（重建后「合作查验、一次放行」，约 5 分钟过关）、罗湖口岸等。
+        </div>
+      </div>
+
+      <div class="segment">
+        <div class="seg-label"><span class="ico">港</span>香港一日路线</div>
+        <div class="seg-body flow">
+          旺角<span class="arrow">→</span>油麻地警署<span class="arrow">→</span>重庆大厦<span class="arrow">→</span>讯号山公园<span class="arrow">→</span>维多利亚港<span class="arrow">→</span>星光大道<span class="arrow">→</span>艺术馆<span class="arrow">→</span>K11<span class="arrow">→</span>海港城<span class="arrow">→</span>天星小轮过中环<span class="arrow">→</span>摩天轮
+        </div>
+      </div>
+
+      <div class="segment">
+        <div class="seg-label"><span class="ico">🚄</span>晚上 · 返回深圳</div>
+        <div class="seg-body">高铁或口岸原路返回深圳。</div>
+      </div>
+
+      <div class="stay">🛏️ <b>今晚住宿</b>　深圳</div>
+    </div>
+    <div class="day-stub">
+      <div class="dnum">04</div>
+      <div class="dlabel">Day Four</div>
+      <div class="droute">深圳<br>⇄<br>香港</div>
+    </div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day">
+    <div class="day-notch-l"></div>
+    <div class="day-main">
+      <div class="day-head">
+        <div class="day-title">深圳收尾，飞返南京</div>
+        <div class="day-tag">FLIGHT DAY</div>
+      </div>
+
+      <div class="segment">
+        <div class="seg-label"><span class="ico">城</span>上午 · 深圳休闲</div>
+        <div class="seg-body">
+          可选择补逛南山或罗湖区域，或到深圳湾公园做晨间散步。
+        </div>
+      </div>
+
+      <div class="segment">
+        <div class="seg-label"><span class="ico">✈</span>下午 · 深圳 → 南京</div>
+        <div class="seg-body">
+          深圳宝安机场（SZX）→ 南京禄口机场（NKG），飞行约 2.5 小时。
+          <div class="flight-list">
+            MU2888　17:55–20:25　东方航空　¥680 起<br>
+            HU7255　18:05–20:30　海南航空
+          </div>
+        </div>
+      </div>
+
+      <div class="stay">🛏️ <b>行程结束</b>　安抵南京</div>
+    </div>
+    <div class="day-stub">
+      <div class="dnum">05</div>
+      <div class="dlabel">Day Five</div>
+      <div class="droute">深圳<br>✈<br>南京</div>
+    </div>
+  </div>
+
+
+</div>
+</body>
+</html>
